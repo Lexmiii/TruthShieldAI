@@ -1,0 +1,49 @@
+# ── PYTHON ─────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+.env
+*.egg-info/
+.pytest_cache/
+htmlcov/
+
+# ── ML MODEL WEIGHTS ──────────────────────────────────────
+# These are gigabytes large — store on HuggingFace Hub, not git
+models/checkpoints/*.pth
+models/checkpoints/*.bin
+models/checkpoints/*.onnx
+models/checkpoints/*.safetensors
+
+# ── USER DATA ─────────────────────────────────────────────
+# Videos uploaded by users and generated PDFs — never commit
+backend/uploads/*
+backend/reports/*
+!backend/uploads/.gitkeep
+!backend/reports/.gitkeep
+
+# ── NEXT.JS ────────────────────────────────────────────────
+frontend/.next/
+frontend/node_modules/
+frontend/out/
+frontend/.env.local
+
+# ── DATABASE ──────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+
+# ── OS FILES ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ────────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.swp
+
+# ── JUPYTER ────────────────────────────────────────────────
+.ipynb_checkpoints/

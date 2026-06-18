@@ -1,0 +1,40 @@
+# docker-compose.yml
+# This file defines the entire application as a set of services.
+# In Phase 10, one command (docker-compose up) starts everything.
+# For now it documents the architecture — we'll flesh it out at deploy time.
+
+version: '3.9'
+
+services:
+
+  # ── BACKEND: FastAPI + ML models ──────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile    # We'll create this in Phase 10
+    ports:
+      - "8000:8000"             # host:container port mapping
+    volumes:
+      - ./backend:/app          # Live code sync for development
+      - ./models:/app/models    # ML model weights shared into container
+    environment:
+      - DEVICE=cpu
+      - DATABASE_URL=sqlite+aiosqlite:///./truthshield.db
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ── FRONTEND: Next.js dashboard ───────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile    # We'll create this in Phase 10
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend:8000
+    depends_on:
+      - backend               # Frontend waits for backend to be healthy
